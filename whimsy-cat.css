@@ -1,0 +1,402 @@
+/* HomeFlow wandering cat — recreated from the user-supplied video screenshot.
+ * Dark sitting-cat silhouette with warm eye rings, ears and nose.
+ */
+.homeflow-cat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.homeflow-cat-stage {
+  --cat-x: 12px;
+  --cat-y: 12px;
+  --cat-rotate: 0deg;
+  --cat-flip: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(78px, 5.4vw, 104px);
+  aspect-ratio: .88 / 1;
+  transform: translate3d(var(--cat-x), var(--cat-y), 0);
+  transition-property: transform, filter;
+  transition-duration: .7s, .2s;
+  transition-timing-function: cubic-bezier(.2,.75,.22,1), ease;
+  filter: drop-shadow(0 7px 8px rgba(26, 30, 32, .16));
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.homeflow-cat-stage:hover {
+  filter: drop-shadow(0 9px 11px rgba(26, 30, 32, .22));
+}
+
+.homeflow-cat-orientation {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--cat-rotate)) scaleX(var(--cat-flip));
+  transform-origin: 50% 88%;
+  transition: transform .34s ease;
+}
+
+.homeflow-cat {
+  --cat-fur: #33292b;
+  --cat-fur-soft: #3a2f31;
+  --cat-accent: #d2873b;
+  --cat-ear: #d36149;
+  --cat-pupil: #1f191a;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 47% 91%;
+  animation: homeflow-cat-idle 5.4s ease-in-out infinite;
+}
+
+/* Head: the broad rounded-square face from the video. */
+.homeflow-cat-head {
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  top: 13%;
+  width: 65%;
+  height: 43%;
+  border-radius: 28% 28% 32% 32%;
+  background: var(--cat-fur);
+  transform-origin: 50% 82%;
+}
+
+/* Narrower, more upright ears like the original video cat. */
+.homeflow-cat-ear {
+  position: absolute;
+  z-index: -1;
+  top: -24%;
+  width: 25%;
+  height: 31%;
+  background: var(--cat-fur);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%;
+}
+
+.homeflow-cat-ear::after {
+  content: "";
+  position: absolute;
+  left: 27%;
+  top: 31%;
+  width: 46%;
+  height: 57%;
+  background: var(--cat-ear);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.homeflow-cat-ear.left {
+  left: 1%;
+  transform: rotate(-4deg);
+}
+
+.homeflow-cat-ear.right {
+  right: 1%;
+  transform: rotate(4deg);
+}
+
+/* Eyes are warm orange rings on the dark face, matching the screenshot. */
+.homeflow-cat-eye {
+  position: absolute;
+  top: 35%;
+  width: 21%;
+  aspect-ratio: 1;
+  border: clamp(2px, .18vw, 3px) solid var(--cat-accent);
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  animation: homeflow-cat-blink 7.2s infinite;
+}
+
+.homeflow-cat-eye.left { left: 21%; }
+.homeflow-cat-eye.right { right: 21%; }
+
+.homeflow-cat-eye::before {
+  content: "";
+  position: absolute;
+  left: 37%;
+  top: 28%;
+  width: 26%;
+  height: 45%;
+  border-radius: 50%;
+  background: var(--cat-pupil);
+}
+
+.homeflow-cat-eye::after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  top: 30%;
+  width: 8%;
+  height: 11%;
+  border-radius: 50%;
+  background: rgba(255, 227, 184, .58);
+}
+
+.homeflow-cat-nose {
+  position: absolute;
+  left: 46%;
+  top: 65%;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--cat-ear);
+}
+
+/* Tiny Y-shaped mouth directly under the nose instead of the previous X. */
+.homeflow-cat-mouth {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 1.5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--cat-ear);
+  transform: translateX(-50%);
+}
+
+.homeflow-cat-mouth::before,
+.homeflow-cat-mouth::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 1.5px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cat-ear);
+  transform-origin: top center;
+}
+
+.homeflow-cat-mouth::before { transform: rotate(40deg); }
+.homeflow-cat-mouth::after { transform: rotate(-40deg); }
+
+/* The source/video cat has no visible whiskers; retain the DOM nodes but hide them. */
+.homeflow-cat-whiskers { display: none; }
+
+/* Upright body with a rounded shoulder on the right. */
+.homeflow-cat-body {
+  position: absolute;
+  z-index: 2;
+  left: 27%;
+  top: 49%;
+  width: 55%;
+  height: 43%;
+  border-radius: 3% 55% 11% 6%;
+  background: var(--cat-fur);
+  transform-origin: 45% 100%;
+}
+
+.homeflow-cat-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -6%;
+  width: 46%;
+  height: 33%;
+  border-radius: 45% 12% 20% 20%;
+  background: var(--cat-fur);
+}
+
+.homeflow-cat-paw {
+  position: absolute;
+  bottom: -8%;
+  width: 23%;
+  height: 13%;
+  border-radius: 0 0 48% 48%;
+  background: var(--cat-fur);
+  transform-origin: 50% 0;
+}
+
+.homeflow-cat-paw.left { left: 5%; }
+.homeflow-cat-paw.right { left: 47%; }
+
+/* Long, straight horizontal tail from the screenshot. */
+.homeflow-cat-tail {
+  position: absolute;
+  z-index: 1;
+  left: 60%;
+  top: 82%;
+  width: 38%;
+  height: 9%;
+  border-radius: 0 999px 999px 0;
+  background: var(--cat-fur);
+  transform: rotate(0deg);
+  transform-origin: 0 50%;
+  animation: homeflow-cat-tail 5s ease-in-out infinite;
+}
+
+.homeflow-cat-bubble {
+  position: absolute;
+  z-index: 5;
+  left: 57%;
+  bottom: 87%;
+  min-width: 42px;
+  padding: 6px 9px;
+  border: 1px solid rgba(111,139,155,.18);
+  border-radius: 13px 13px 13px 5px;
+  background: rgba(252,254,255,.97);
+  color: #526875;
+  box-shadow: 0 8px 22px rgba(49,73,88,.12);
+  font-size: clamp(.62rem,.72vw,.74rem);
+  line-height: 1;
+  font-weight: 900;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px) scale(.92);
+  transform-origin: 0 100%;
+  transition: opacity .2s ease, transform .22s ease;
+  pointer-events: none;
+}
+
+.homeflow-cat-bubble::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 100%;
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  border-right: 1px solid rgba(111,139,155,.18);
+  border-bottom: 1px solid rgba(111,139,155,.18);
+  transform: translateY(-5px) rotate(45deg);
+}
+
+.homeflow-cat-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.homeflow-cat-stage[data-pose="peek"] .homeflow-cat { transform: translateY(8%); }
+.homeflow-cat-stage[data-pose="perch"] .homeflow-cat { transform: translateY(2%); }
+
+.homeflow-cat-stage.is-walking .homeflow-cat {
+  animation: homeflow-cat-walk-body .31s ease-in-out infinite alternate;
+}
+
+.homeflow-cat-stage.is-walking .homeflow-cat-head {
+  animation: homeflow-cat-walk-head .31s ease-in-out infinite alternate;
+}
+
+.homeflow-cat-stage.is-walking .homeflow-cat-body {
+  animation: homeflow-cat-walk-body-inner .31s ease-in-out infinite alternate-reverse;
+}
+
+.homeflow-cat-stage.is-walking .homeflow-cat-paw.left {
+  animation: homeflow-cat-step-left .31s ease-in-out infinite alternate;
+}
+
+.homeflow-cat-stage.is-walking .homeflow-cat-paw.right {
+  animation: homeflow-cat-step-right .31s ease-in-out infinite alternate;
+}
+
+.homeflow-cat-stage.is-walking .homeflow-cat-tail {
+  animation: homeflow-cat-walk-tail .62s ease-in-out infinite alternate;
+}
+
+.homeflow-cat-stage.is-poked .homeflow-cat-orientation {
+  animation: homeflow-cat-poke .4s ease;
+}
+
+body.dark-mode .homeflow-cat-stage {
+  filter: drop-shadow(0 8px 11px rgba(0,0,0,.32));
+}
+
+body.dark-mode .homeflow-cat {
+  --cat-fur: #302729;
+  --cat-fur-soft: #392e30;
+  --cat-accent: #d7954f;
+  --cat-ear: #cf654f;
+}
+
+body.dark-mode .homeflow-cat-bubble {
+  border-color: rgba(255,255,255,.09);
+  background: rgba(35,52,61,.97);
+  color: #d8e4e9;
+  box-shadow: 0 9px 24px rgba(0,0,0,.24);
+}
+
+body.dark-mode .homeflow-cat-bubble::after {
+  border-right-color: rgba(255,255,255,.09);
+  border-bottom-color: rgba(255,255,255,.09);
+}
+
+@keyframes homeflow-cat-blink {
+  0%, 47%, 50%, 82%, 85%, 100% { transform: scaleY(1); }
+  48.5%, 83.5% { transform: scaleY(.10); }
+}
+
+@keyframes homeflow-cat-tail {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes homeflow-cat-idle {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -1px; }
+}
+
+@keyframes homeflow-cat-walk-body {
+  from { transform: translateY(0) rotate(-.7deg); }
+  to { transform: translateY(-3px) rotate(.7deg); }
+}
+
+@keyframes homeflow-cat-walk-body-inner {
+  from { transform: translateY(0); }
+  to { transform: translateY(2px); }
+}
+
+@keyframes homeflow-cat-walk-head {
+  from { transform: translateY(0) rotate(.8deg); }
+  to { transform: translateY(2px) rotate(-.8deg); }
+}
+
+@keyframes homeflow-cat-step-left {
+  from { transform: rotate(15deg) translateY(-2px); }
+  to { transform: rotate(-15deg) translateY(2px); }
+}
+
+@keyframes homeflow-cat-step-right {
+  from { transform: rotate(-15deg) translateY(2px); }
+  to { transform: rotate(15deg) translateY(-2px); }
+}
+
+@keyframes homeflow-cat-walk-tail {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes homeflow-cat-poke {
+  0%,100% { transform: rotate(var(--cat-rotate)) scaleX(var(--cat-flip)) translateY(0); }
+  35% { transform: rotate(var(--cat-rotate)) scaleX(var(--cat-flip)) translateY(-7px) rotate(-4deg); }
+  65% { transform: rotate(var(--cat-rotate)) scaleX(var(--cat-flip)) translateY(-2px) rotate(3deg); }
+}
+
+@media (max-width:720px) {
+  .homeflow-cat-stage { width: clamp(68px,15vw,84px); }
+  .homeflow-cat-bubble { padding: 5px 7px; font-size: .62rem; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .homeflow-cat-stage,
+  .homeflow-cat-orientation,
+  .homeflow-cat,
+  .homeflow-cat-tail,
+  .homeflow-cat-eye,
+  .homeflow-cat-body,
+  .homeflow-cat-head,
+  .homeflow-cat-paw,
+  .homeflow-cat-bubble {
+    transition: none !important;
+    animation: none !important;
+  }
+}
